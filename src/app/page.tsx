@@ -6,9 +6,12 @@ import { learningModules } from '@/lib/data';
 import PersonalizedSuggestions from '@/components/personalized-suggestions';
 import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
+
+  const isExternalLink = (slug: string) => slug.startsWith('/');
 
   return (
     <div className="flex flex-col">
@@ -55,6 +58,8 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {learningModules.map((module) => {
               const moduleImage = PlaceHolderImages.find(p => p.id === module.image);
+              const link = isExternalLink(module.quizSlug) ? module.quizSlug : `/quiz/${module.quizSlug}`;
+              const buttonText = module.id === 'qwizwiz' ? 'Start Practicing' : 'Take Quiz';
               return (
                 <Card key={module.id} className="flex flex-col overflow-hidden group hover:shadow-xl transition-shadow duration-300">
                   <CardHeader className="relative h-48 w-full p-0">
@@ -81,7 +86,7 @@ export default function Home() {
                   </CardContent>
                   <CardFooter>
                     <Button asChild variant="outline" className="w-full group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent">
-                      <Link href={`/quiz/${module.quizSlug}`}>Take Quiz <ArrowRight className="ml-2 h-4 w-4 transform transition-transform group-hover:translate-x-1" /></Link>
+                      <Link href={link}>{buttonText} <ArrowRight className="ml-2 h-4 w-4 transform transition-transform group-hover:translate-x-1" /></Link>
                     </Button>
                   </CardFooter>
                 </Card>

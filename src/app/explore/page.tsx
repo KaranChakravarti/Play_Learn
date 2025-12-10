@@ -3,8 +3,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { ArrowRight, BookCopy } from 'lucide-react';
 import { learningModules } from '@/lib/data';
+import { cn } from '@/lib/utils';
 
 export default function ExplorePage() {
+  const isExternalLink = (slug: string) => slug.startsWith('/');
   return (
     <div className="container py-12 px-4 md:px-6">
       <div className="mb-12 text-center">
@@ -21,7 +23,11 @@ export default function ExplorePage() {
             Learning Modules
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {learningModules.map((module) => (
+            {learningModules.map((module) => {
+               const link = isExternalLink(module.quizSlug) ? module.quizSlug : `/quiz/${module.quizSlug}`;
+               const buttonText = module.id === 'qwizwiz' ? 'Start Practicing' : 'Test Your Knowledge';
+
+              return (
               <Card key={module.id} className="flex flex-col">
                 <CardHeader>
                   <div className="flex items-center gap-4">
@@ -36,14 +42,14 @@ export default function ExplorePage() {
                 </CardContent>
                 <CardFooter>
                   <Button asChild variant="secondary" className="w-full">
-                    <Link href={`/quiz/${module.quizSlug}`}>
-                      Test Your Knowledge
+                    <Link href={link}>
+                      {buttonText}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                 </CardFooter>
               </Card>
-            ))}
+            )})}
           </div>
         </div>
       </div>

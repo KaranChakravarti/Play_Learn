@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Atom, BrainCircuit, Code2, Landmark } from 'lucide-react';
+import { Atom, BrainCircuit, Code2, Landmark, Sparkles } from 'lucide-react';
 
 export type LearningModule = {
   id: string;
@@ -43,10 +43,18 @@ export const learningModules: LearningModule[] = [
     image: 'module-programming',
     quizSlug: 'programming-quiz'
   },
+  {
+    id: 'qwizwiz',
+    title: 'QwizWiz',
+    description: 'Practice your English speaking skills with an AI-powered coach. Get instant feedback on your pronunciation and grammar.',
+    icon: Sparkles,
+    image: 'module-qwizwiz',
+    quizSlug: '/qwizwiz'
+  }
 ];
 
 export const allAvailableModules = learningModules.map(m => m.title);
-export const userInterestsOptions = ['Technology', 'Science', 'History', 'Arts', 'Business'];
+export const userInterestsOptions = ['Technology', 'Science', 'History', 'Arts', 'Business', 'Languages'];
 
 export type Question = {
   questionText: string;
@@ -56,7 +64,7 @@ export type Question = {
 
 export type Quiz = {
   slug: string;
-  title: string;
+  title:string;
   questions: Question[];
 };
 
