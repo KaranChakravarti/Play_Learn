@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { evaluateResponse, EvaluationOutput, generateScenario } from '@/ai/flows/qwizwiz-flow';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 export default function QwizWizPage() {
   const [scenario, setScenario] = useState<string | null>(null);
