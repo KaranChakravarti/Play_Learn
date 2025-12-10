@@ -10,12 +10,14 @@ import { evaluateResponse, EvaluationOutput, generateScenario } from '@/ai/flows
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function QwizWizPage() {
   const [scenario, setScenario] = useState<string | null>(null);
   const [evaluation, setEvaluation] = useState<EvaluationOutput | null>(null);
   const [isLoadingScenario, setIsLoadingScenario] = useState(true);
   const [isEvaluating, setIsEvaluating] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
 
   const {
@@ -25,6 +27,10 @@ export default function QwizWizPage() {
     stopListening,
     hasRecognitionSupport,
   } = useSpeechRecognition();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     async function getScenario() {
@@ -174,29 +180,37 @@ export default function QwizWizPage() {
 
 
           </CardContent>
-          <CardFooter className="bg-primary/5 p-6">
-            {!hasRecognitionSupport ? (
-              <p className="text-destructive text-center w-full">Sorry, your browser does not support speech recognition.</p>
-            ) : (
-              <Button onClick={handleMicClick} size="lg" className="w-full h-16 text-xl" disabled={isLoadingScenario || isEvaluating}>
-                {isListening ? (
-                  <>
-                    <MicOff className="mr-2" />
-                    Stop Listening
-                  </>
-                ) : isEvaluating ? (
+          <CardFooter className="bg-primary/5 p-6 min-h-[100px] flex items-center justify-center">
+            {isClient && (
+              !hasRecognitionSupport ? (
+                <Alert variant="destructive">
+                  <AlertTitle>Unsupported Browser</AlertTitle>
+                  <AlertDescription>
+                    Sorry, your browser does not support speech recognition. Please try Chrome or Firefox.
+                  </AlertDescription>
+                </Alert>
+              ) : (
+                <Button onClick={handleMicClick} size="lg" className="w-full h-16 text-xl" disabled={isLoadingScenario || isEvaluating}>
+                  {isListening ? (
                     <>
-                     <Loader2 className="mr-2 animate-spin" />
-                     Evaluating...
+                      <MicOff className="mr-2" />
+                      Stop Listening
                     </>
-                ) : (
-                  <>
-                    <Mic className="mr-2" />
-                    {text ? 'Try Again' : 'Start Speaking'}
-                  </>
-                )}
-              </Button>
+                  ) : isEvaluating ? (
+                      <>
+                       <Loader2 className="mr-2 animate-spin" />
+                       Evaluating...
+                      </>
+                  ) : (
+                    <>
+                      <Mic className="mr-2" />
+                      {text ? 'Try Again' : 'Start Speaking'}
+                    </>
+                  )}
+                </Button>
+              )
             )}
+            {!isClient && <Skeleton className="h-16 w-full" />}
           </CardFooter>
         </Card>
       </div>
